@@ -216,12 +216,6 @@ See [patches/gemini-cache-fixes.md](patches/gemini-cache-fixes.md) for known iss
 claude-code-multi-ai/
 ├── README.md                           # This file
 ├── setup.sh                            # Interactive installer
-├── examples/
-│   ├── CLAUDE.md                       # Example CLAUDE.md with multi-AI section
-│   └── docs/
-│       ├── architecture-manifest.md    # Example API surface manifest
-│       ├── architecture-decisions.md   # Example ADR document
-│       └── arc42-documentation.md      # Example arc42 template (all 12 sections)
 ├── config/
 │   ├── mcp-servers.json                # Full setup (Gemini + GPT + Grok)
 │   └── mcp-servers-gemini-only.json    # Gemini-only setup
@@ -232,6 +226,18 @@ claude-code-multi-ai/
 │   └── testing-policy.md               # Testing policy template
 ├── hooks/
 │   └── post-commit-check.sh            # Post-commit hook script
+├── templates/
+│   ├── review-context-header.md        # Fill-in template for project context
+│   └── system-instructions.md          # Role prompts for each agent + customization guide
+├── docs/
+│   ├── model-comparison.md             # When to use which model + cost optimization
+│   └── ask-back-workflow.md            # Multi-turn Gemini delegation pattern
+├── examples/
+│   ├── CLAUDE.md                       # Example CLAUDE.md with multi-AI section
+│   └── docs/
+│       ├── architecture-manifest.md    # Example API surface manifest
+│       ├── architecture-decisions.md   # Example ADR document
+│       └── arc42-documentation.md      # Example arc42 template (all 12 sections)
 └── patches/
     └── gemini-cache-fixes.md           # Gemini MCP cache bug workarounds
 ```
