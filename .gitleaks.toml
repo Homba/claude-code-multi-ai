@@ -1,0 +1,12 @@
+# gitleaks config for the git hooks (scripts/git-hooks/README.md): gitleaks' default rules, no exceptions yet.
+# Full history scanned 13 Dec 2026 (all refs): no findings. Add narrow allowlists only with a reason, e.g.
+#
+#   [[allowlists]]
+#   description = "invented keys in test fixtures"
+#   targetRules = ["generic-api-key"]          # provider-specific rules (OpenAI, AWS, GitHub, …) stay on
+#   paths = ['''(^|/)tests/fixtures/''']
+
+title = "claude-code-multi-ai"
+
+[extend]
+useDefault = true

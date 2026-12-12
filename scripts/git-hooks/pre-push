@@ -1,0 +1,21 @@
+#!/bin/sh
+# pre-push: secret scan of the commits being pushed (second line of defence after pre-commit).
+# Installed by scripts/git-hooks/install.sh.
+# gitleaks-hook-template (install.sh may replace this file)
+# A custom pre-push replaces the one `git lfs install` writes, so it uploads LFS objects itself when git-lfs is there.
+HOOK_DIR="$(cd "$(dirname "$0")" && pwd)"
+ROOT="$(git rev-parse --show-toplevel)"
+PUSH_REFS=$(cat)
+
+if command -v git-lfs >/dev/null 2>&1; then
+    printf '%s\n' "$PUSH_REFS" | git lfs pre-push "$@" || exit 1
+elif [ -f "$ROOT/.gitattributes" ] && grep -q 'filter=lfs' "$ROOT/.gitattributes"; then
+    echo "  [pre-push] git-lfs is not installed (.gitattributes tracks files with it) — push blocked" >&2
+    exit 2
+fi
+
+# gitleaks-hook-scan
+if [ -f "$HOOK_DIR/gitleaks-check.sh" ]; then
+    printf '%s\n' "$PUSH_REFS" | sh "$HOOK_DIR/gitleaks-check.sh" push || exit 1
+fi
+exit 0

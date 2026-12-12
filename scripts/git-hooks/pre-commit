@@ -1,0 +1,5 @@
+#!/bin/sh
+# pre-commit: secret scan of the staged changes. Installed by scripts/git-hooks/install.sh.
+# gitleaks-hook-template (install.sh may replace this file; gitleaks-hook-scan)
+HOOK_DIR="$(cd "$(dirname "$0")" && pwd)"
+exec sh "$HOOK_DIR/gitleaks-check.sh" staged

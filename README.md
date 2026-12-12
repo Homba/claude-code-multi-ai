@@ -219,8 +219,10 @@ claude-code-multi-ai/
 ├── config/
 │   ├── mcp-servers.json                # Full setup (Gemini + GPT + Grok)
 │   └── mcp-servers-gemini-only.json    # Gemini-only setup
+├── .gitleaks.toml                      # Secret-scan rules for this repo's own git hooks
 ├── scripts/
-│   └── bundle_briefing.sh              # Context-injection briefing builder
+│   ├── bundle_briefing.sh              # Context-injection briefing builder
+│   └── git-hooks/                      # Secret scan (gitleaks) for pre-commit + pre-push
 ├── rules/
 │   ├── post-commit-quality-gate.md     # Quality gate behavioral rules
 │   └── testing-policy.md               # Testing policy template
@@ -285,6 +287,17 @@ See [examples/docs/](examples/docs/) for templates:
 - **3+ files for GPT/Grok**: Change this threshold in `post-commit-quality-gate.md` based on your token budget
 - **Architecture docs inclusion**: If your architecture docs are small, include them for all agents
 - **Gemini cache TTL**: Default 60 min; increase for long review sessions
+
+### Keeping API Keys Out of Git
+
+This setup handles three API keys, so a secret scan in the git hooks is a good companion. [scripts/git-hooks/](scripts/git-hooks/) blocks commits and pushes that add a key or token, using a pinned, checksum-verified [gitleaks](https://github.com/gitleaks/gitleaks) (findings are redacted). This repo uses it itself; to add it to your project, copy `scripts/git-hooks/` and `.gitleaks.toml`, then:
+
+```bash
+sh scripts/git-hooks/install.sh
+sh scripts/git-hooks/install.sh --check
+```
+
+Details, exceptions for invented test keys, and what to do when it blocks you: [scripts/git-hooks/README.md](scripts/git-hooks/README.md).
 
 ## Token Costs
 
